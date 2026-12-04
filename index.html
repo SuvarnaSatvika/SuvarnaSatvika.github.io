@@ -412,9 +412,9 @@
                                 <p class="text-ideMuted text-sm sm:text-base leading-relaxed mb-5">
                                     Deepening technical expertise across <span class="text-ideText font-medium">Data
                                         Structures & Algorithms</span>, <span class="text-ideText font-medium">Operating
-                                        Systems</span>, <span class="text-ideText font-medium">Data Base Management
+                                        Systems</span>, <span class="text-ideText font-medium">Database Management
                                         Systems</span>, <span class="text-ideText font-medium">Software
-                                        Maintainance</span>, and <span class="text-ideText font-medium">Computer
+                                        Maintenance</span>, and <span class="text-ideText font-medium">Computer
                                         Architecture</span>. Combining rigorous systems fundamentals with modern LLM
                                     tooling and cloud-native application engineering.
                                 </p>
@@ -427,11 +427,10 @@
                                         class="px-2.5 py-1 rounded-md bg-ideBg border border-ideBorder text-ideMuted">Operating
                                         Systems</span>
                                     <span
-                                        class="px-2.5 py-1 rounded-md bg-ideBg border border-ideBorder text-ideMuted">Data
-                                        Base Management Systems</span>
+                                        class="px-2.5 py-1 rounded-md bg-ideBg border border-ideBorder text-ideMuted">Database Management Systems</span>
                                     <span
                                         class="px-2.5 py-1 rounded-md bg-ideBg border border-ideBorder text-ideMuted">Software
-                                        Maintainance</span>
+                                        Maintenance</span>
                                     <span
                                         class="px-2.5 py-1 rounded-md bg-ideBg border border-ideBorder text-ideMuted">Computer
                                         Architecture</span>
@@ -873,6 +872,9 @@
     <!-- =========================================================
          INTERACTIVE PROJECT MODAL POPUP
          ========================================================= -->
+    <!-- =========================================================
+         INTERACTIVE PROJECT MODAL POPUP
+         ========================================================= -->
     <div id="project-modal"
         class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm"
         role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -890,7 +892,7 @@
 
             <!-- Modal Body -->
             <div class="p-6 sm:p-8 space-y-6">
-                <!-- Screenshot / Stylized UI Mockup Preview Area -->
+                <!-- Full-Width Uncropped Screenshot Preview -->
                 <div id="modal-preview"
                     class="w-full rounded-xl overflow-hidden border border-ideBorder bg-ideBg relative">
                 </div>
@@ -901,7 +903,16 @@
                     <p id="modal-summary" class="text-ideMuted text-sm sm:text-base leading-relaxed"></p>
                 </div>
 
-                <!-- Problem & Architecture Breakdown -->
+                <!-- Role & Context -->
+                <div class="rounded-xl bg-ideBg/80 border border-ideBorder p-5">
+                    <h4
+                        class="font-mono text-xs font-semibold uppercase tracking-wider text-accentSky mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-user-gear"></i> Role &amp; Context
+                    </h4>
+                    <p id="modal-context" class="text-ideMuted text-sm leading-relaxed"></p>
+                </div>
+
+                <!-- Problem & Key Engineering Decisions -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div class="rounded-xl bg-ideBg/80 border border-ideBorder p-5">
                         <h4
@@ -914,10 +925,19 @@
                     <div class="rounded-xl bg-ideBg/80 border border-ideBorder p-5">
                         <h4
                             class="font-mono text-xs font-semibold uppercase tracking-wider text-accentSky mb-2.5 flex items-center gap-2">
-                            <i class="fa-solid fa-cubes"></i> Architecture &amp; Impact
+                            <i class="fa-solid fa-cubes"></i> Key Decisions &amp; Impact
                         </h4>
                         <p id="modal-solution" class="text-ideMuted text-sm leading-relaxed"></p>
                     </div>
+                </div>
+
+                <!-- What I'd Improve Next -->
+                <div class="rounded-xl bg-ideBg/60 border border-ideBorder/80 p-5">
+                    <h4
+                        class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-code-branch"></i> What I'd Improve Next
+                    </h4>
+                    <p id="modal-next" class="text-ideMuted text-sm leading-relaxed"></p>
                 </div>
 
                 <!-- Full Tech Stack Badges -->
@@ -926,7 +946,7 @@
                     <div id="modal-tech" class="flex flex-wrap gap-2 font-mono text-xs"></div>
                 </div>
 
-                <!-- Action Links (GitHub Only) -->
+                <!-- Action Links (GitHub or Private Client Repo) -->
                 <div class="pt-4 border-t border-ideBorder flex flex-wrap items-center gap-4">
                     <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer"
                         class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-ideBg border border-ideBorder text-ideText font-mono text-sm font-medium hover:border-accentSky hover:text-accentSky transition-all">
@@ -941,19 +961,24 @@
     <!-- =========================================================
          JAVASCRIPT: PROJECTS DATA, MODAL LOGIC & ANIMATIONS
          ========================================================= -->
+    <!-- =========================================================
+         JAVASCRIPT: PROJECTS DATA, MODAL LOGIC & ANIMATIONS
+         ========================================================= -->
     <script>
         const PROJECTS = [
             {
                 id: 'code-visualizer',
                 title: 'Interactive Code Visualizer',
                 cardSummary: 'An AI-powered learning and debugging tool that parses Python source code and visualizes its step-by-step execution path as an interactive node graph.',
-                problem: 'Tracing nested function calls, loops, and mutating variable states across unfamiliar codebases is mentally taxing—especially when learning new algorithms or debugging complex control flow.',
-                solution: 'Built a Python AST parser and step-by-step execution tracer served via FastAPI, paired with a React Flow interactive canvas. Integrated the Gemini API with Supabase (pgvector) embeddings to deliver semantic, plain-English explanations for every execution node.',
-                tech: ['Python', 'FastAPI', 'React', 'React Flow', 'Gemini API', 'Supabase pgvector'],
+                context: 'Built as a solo full-stack engineer to help students and developers visually trace how code actually runs in memory, turning abstract concepts like recursion and nested loops into something you can click through and inspect.',
+                problem: 'Reading unfamiliar code line by line makes it hard to track how variables mutate or how recursive calls branch. Standard debuggers show raw stack frames, which often overwhelm learners instead of explaining the logic.',
+                solution: 'Designed a multi-service architecture pairing a Python AST parser (FastAPI) with a Java Spring Boot API gateway and a React Flow canvas. Integrated the Gemini API and Supabase (pgvector) to generate plain-English explanations for each execution node, handling complex recursive branching like factorial and Two Sum.',
+                nextSteps: 'Add multi-language AST support (starting with Java and JavaScript), introduce a sandboxed execution timer to guard against infinite loops, and let users share visual execution traces via permanent URLs.',
+                tech: ['Python', 'FastAPI', 'Java', 'Spring Boot', 'React', 'React Flow', 'Gemini API', 'Supabase pgvector'],
                 icon: 'fa-diagram-project',
                 accent: 'from-blue-500/20 via-indigo-500/15 to-purple-500/20',
-                screenshot: 'images/code.png', // Example: 'images/code-visualizer.png'
-                githubUrl: 'https://github.com/SuvarnaSatvika/code-visualizer', // REPLACE with repo URL
+                screenshot: 'images/code.png',
+                githubUrl: 'https://github.com/SuvarnaSatvika/code-visualizer',
                 mockupCode: [
                     'def trace_ast(source_code):',
                     '  nodes = parse_flow(source_code)',
@@ -965,13 +990,15 @@
                 id: 'research-copilot',
                 title: 'Multi-Paper Research Copilot (RAG)',
                 cardSummary: 'A local-first AI research assistant that ingests multiple academic PDFs and uses hybrid search to synthesize findings, compare methodologies, and answer complex queries with accurate citations.',
-                problem: 'Researchers often juggle dozens of dense papers on a single topic, making it slow to cross-reference claims or verify exact citations—while cloud AI tools raise privacy concerns and recurring API costs.',
-                solution: 'Engineered a private, zero-cost RAG pipeline using Python, LangChain, and Ollama for local embeddings and inference. Combined BM25 exact-keyword retrieval with ChromaDB vector search to improve citation accuracy over vector-only search, wrapped in a FastAPI backend with a document-selector UI.',
+                context: 'Designed and tested directly with a PhD researcher who reads dozens of dense papers on focused topics. My goal was to build a private, zero-cost tool that fits into a real academic workflow without sending unpublished drafts to external clouds.',
+                problem: 'Cross-referencing claims and methodologies across dozens of PDFs is slow and tedious. Meanwhile, standard vector-only AI search frequently misses exact domain terminology and struggles to point back to verifiable citations.',
+                solution: 'Engineered a fully local RAG pipeline using Python, LangChain, and Ollama so both embeddings and inference run privately on-device. Combined BM25 exact-keyword search with ChromaDB vector retrieval to improve citation accuracy over vector-only search, served through a FastAPI backend with a document-selector UI.',
+                nextSteps: 'Add automated evaluation benchmarks (like faithfulness and context recall) to measure retrieval quality across larger paper collections, and support direct BibTeX export for cited passages.',
                 tech: ['Python', 'LangChain', 'Ollama', 'ChromaDB', 'BM25', 'FastAPI'],
                 icon: 'fa-book-open-reader',
                 accent: 'from-purple-500/20 via-fuchsia-500/15 to-blue-500/20',
-                screenshot: 'images/rag.png', // Example: 'images/research-copilot.png'
-                githubUrl: 'https://github.com/SuvarnaSatvika/Research_buddy', // REPLACE with repo URL
+                screenshot: 'images/rag.png',
+                githubUrl: 'https://github.com/SuvarnaSatvika/Research_buddy',
                 mockupCode: [
                     'hybrid = BM25 + ChromaDB(Ollama)',
                     'docs = hybrid.retrieve(query, k=8)',
@@ -983,13 +1010,15 @@
                 id: 'jewelry-platform',
                 title: 'Jewelry Business Management Platform',
                 cardSummary: 'A full-stack web application built for a traditional jewelry business to replace physical ledger books with digital order tracking, customer histories, and automated payment workflows.',
-                problem: 'Managing custom jewelry orders, partial payments, and customer balances in handwritten ledgers led to calculation errors, misplaced records, and time-consuming manual follow-ups for overdue balances.',
-                solution: 'Owned end-to-end product development using React, Java Spring Boot, and Supabase (PostgreSQL), deployed on Vercel and Render. Built instant PDF invoice generation (jsPDF) and one-click WhatsApp payment reminders to give non-technical staff a fast, intuitive daily workflow.',
+                context: 'Owned end-to-end product development, from requirements-gathering and demo sessions with the business owner to cloud deployment. Because the daily users were non-technical staff, every design decision prioritized speed and simplicity over complex menus.',
+                problem: 'Tracking custom jewelry orders, partial payments, and customer balances in handwritten ledgers led to calculation errors, misplaced records, and hours spent manually chasing overdue balances.',
+                solution: 'Built a cost-free, cloud-hosted web app using React, Java Spring Boot, and Supabase (PostgreSQL), deployed on Vercel and Render. Added instant PDF invoice generation (jsPDF) and one-click WhatsApp payment reminders for balances overdue by more than a week, turning a manual paper process into a reliable daily workflow.',
+                nextSteps: 'Introduce role-based access control (owner vs. store staff), automated daily database backups, and a lightweight sales analytics dashboard to track seasonal order trends.',
                 tech: ['React', 'Java', 'Spring Boot', 'Supabase', 'PostgreSQL', 'jsPDF'],
                 icon: 'fa-gem',
                 accent: 'from-sky-500/20 via-blue-500/15 to-emerald-500/15',
-                screenshot: 'images/jewelry.png', // Example: 'images/jewelry-platform.png'
-                githubUrl: '', // REPLACE with repo URL
+                screenshot: 'images/jewelry.png',
+                githubUrl: '',
                 mockupCode: [
                     '@PostMapping("/api/v1/orders")',
                     'Order saved = orderRepo.save(req);',
@@ -1001,13 +1030,15 @@
                 id: 'travel-agent',
                 title: 'AI Travel Itinerary Agent',
                 cardSummary: 'An AI-driven web application that generates personalized, day-by-day travel itineraries enriched with live local events and exports them as polished, downloadable PDFs.',
-                problem: 'Planning a trip requires bouncing between travel blogs, event calendars, and maps to stitch together realistic schedules—often resulting in outdated recommendations or poorly paced days.',
-                solution: 'Developed a FastAPI backend that orchestrates LLM synthesis with real-time DuckDuckGo web search to pull current local events and attractions based on user preferences. Added automated PDF itinerary export and deployed the full-stack application on Render and Vercel.',
+                context: 'Built as an independent full-stack AI project to bridge the gap between conversational chatbots and practical travel planning and delivering a structured, offline-ready itinerary rather than a wall of chat text.',
+                problem: 'Planning a trip means juggling blogs, maps, and event calendars, while standard LLMs rely on static training data that frequently hallucinates closed venues or misses live local festivals and events.',
+                solution: 'Developed a FastAPI backend using LangChain and real-time DuckDuckGo web search to pull current local events and attractions based on user preferences. Paired the synthesis pipeline with automated PDF export and deployed the full-stack app on Render and Vercel.',
+                nextSteps: 'Integrate interactive map routing to group nearby attractions by neighborhood (reducing transit time), and add Redis caching for popular destinations to speed up repeat queries.',
                 tech: ['Python', 'FastAPI', 'LangChain', 'DuckDuckGo Search', 'PDF Generation'],
                 icon: 'fa-plane-departure',
                 accent: 'from-indigo-500/20 via-purple-500/15 to-sky-500/20',
-                screenshot: 'images/travel.png', // Example: 'images/travel-agent.png'
-                githubUrl: 'https://github.com/SuvarnaSatvika/personal-travel-assistant', // REPLACE with repo URL
+                screenshot: 'images/travel.png',
+                githubUrl: 'https://github.com/SuvarnaSatvika/personal-travel-assistant',
                 mockupCode: [
                     'events = ddg_search(city, dates)',
                     'plan = agent.compose(prefs, events)',
@@ -1115,10 +1146,11 @@
         const modalPreview = document.getElementById('modal-preview');
         const modalTitle = document.getElementById('modal-title');
         const modalSummary = document.getElementById('modal-summary');
+        const modalContext = document.getElementById('modal-context');
         const modalProblem = document.getElementById('modal-problem');
         const modalSolution = document.getElementById('modal-solution');
+        const modalNext = document.getElementById('modal-next');
         const modalTech = document.getElementById('modal-tech');
-
 
         function openProjectModal(projectId) {
             const project = PROJECTS.find((p) => p.id === projectId);
@@ -1126,14 +1158,16 @@
 
             modalTitle.textContent = project.title;
             modalSummary.textContent = project.cardSummary;
+            modalContext.textContent = project.context;
             modalProblem.textContent = project.problem;
             modalSolution.textContent = project.solution;
+            modalNext.textContent = project.nextSteps;
 
             if (project.screenshot) {
                 modalPreview.innerHTML = `
-            <img src="${project.screenshot}" alt="${project.title} preview" class="w-full h-auto block"
-                 onerror="this.parentElement.innerHTML = buildStylizedPreview(PROJECTS.find(p => p.id === '${project.id}'), true)" />
-        `;
+                    <img src="${project.screenshot}" alt="${project.title} preview" class="w-full h-auto block"
+                         onerror="this.parentElement.innerHTML = buildStylizedPreview(PROJECTS.find(p => p.id === '${project.id}'), true)" />
+                `;
             } else {
                 modalPreview.innerHTML = buildStylizedPreview(project, true);
             }
@@ -1147,20 +1181,20 @@
 
             if (project.githubUrl) {
                 modalActions.innerHTML = `
-            <a id="modal-github" href="${project.githubUrl}" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-ideBg border border-ideBorder text-ideText font-mono text-sm font-medium hover:border-accentSky hover:text-accentSky transition-all">
-                <i class="fa-brands fa-github text-base"></i>
-                View on GitHub
-            </a>
-        `;
+                    <a id="modal-github" href="${project.githubUrl}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-ideBg border border-ideBorder text-ideText font-mono text-sm font-medium hover:border-accentSky hover:text-accentSky transition-all">
+                        <i class="fa-brands fa-github text-base"></i>
+                        View on GitHub
+                    </a>
+                `;
             } else {
                 modalActions.innerHTML = `
-            <span id="modal-github"
-                class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-ideBg/60 border border-ideBorder text-ideMuted font-mono text-sm cursor-default">
-                <i class="fa-solid fa-lock text-accentPurple text-sm"></i>
-                Private Client Repo
-            </span>
-        `;
+                    <span id="modal-github"
+                        class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-ideBg/60 border border-ideBorder text-ideMuted font-mono text-sm cursor-default">
+                        <i class="fa-solid fa-lock text-accentPurple text-sm"></i>
+                        Private Client Repo
+                    </span>
+                `;
             }
 
             modal.classList.add('open');
@@ -1216,7 +1250,7 @@
                             obs.unobserve(entry.target);
                         }
                     });
-                }, {threshold: 0.1, rootMargin: '0px 0px -40px 0px'});
+                }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
                 revealElements.forEach((el) => observer.observe(el));
             } else {
